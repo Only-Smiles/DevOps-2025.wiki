@@ -1,7 +1,20 @@
+# Week 5
+
+## Refactoring Our Frontend and API Endpoints into One Application
+Previously, we had separate Ruby applications for our frontend endpoints and API endpoints.  
+This resulted in a lot of code duplication, where both frontend and backend endpoints performed the same operations but returned different responses (JSON for API and redirects for the web frontend). Additionally, SQL queries were directly embedded in all of our endpoints, which we wanted to refactor into a dedicated database (DB) class.
+
+After refactoring, we now have an API Controller and a Web Controller. Both controllers call functions from our `DBHelper` class to perform operations such as retrieving messages, getting user IDs by username, etc. We also implemented an `AuthHelper`, which is used for all authenticated functions such as login, registration, and more.
+
 # Week 4
 
 ## Implementing API for MiniTwit
-For this week, we created endpoints in our Ruby application that returns JSON along with correct HTTP status codes. We did this by creating an issue for all endpoints that are being tested in `minitwit_sim_api_test.py`, so we could split up the work. We created a whole new Ruby application, acknowledging that we were going to have duplicated code in our frontend endpoints and our API endpoints, with a plan of refactoring once our API is up. The reason for this priotization was, that we wanted to make sure that our API would be up and running before the simulation start, instead of spending too much time create a good architecture that could delay our API implementation. We succeded in doing this and we managed to get all of our tests to pass.
+This week, we focused on creating API endpoints in our Ruby application that return JSON responses along with the correct HTTP status codes.  
+To manage the workload, we created issues for each endpoint being tested in `minitwit_sim_api_test.py`, allowing us to split the tasks efficiently.
+
+We initially created a separate Ruby application for the API, acknowledging that this would lead to code duplication between the frontend and API endpoints. However, our plan was to prioritize getting the API up and running before refactoring. The reason for this prioritization was to ensure that the API was fully functional before the simulation started, rather than spending too much time perfecting the architecture, which could have delayed our API implementation.
+
+We succeeded in this approach and managed to pass all of our tests.
 
 # Week 3 - 14.02.2025
 
