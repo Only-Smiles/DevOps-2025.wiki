@@ -33,6 +33,30 @@ We initially created a separate Ruby application for the API, acknowledging that
 
 We succeeded in this approach and managed to pass all of our tests.
 
+## Choice of CI/CD system
+For the scope of this project Github Action suffice, it is a well known tool with lots of online tutorials to follow. It is free for our public repository. And it was also mentioned in the course. It matches our OS our langauge of choie as well as provide build secret key storage and live logs. 
+And is easily integrated with our exsisting choice of version control platform.
+
+1. These variables are passed into the vagrant. Meaning they are stored in our deployment/droplet on DigitalOcean.
+export DOCKER_USERNAME=<your_docker_hub_username>
+export DOCKER_PASSWORD=<your_docker_hub_password>
+export DIGITAL_OCEAN_TOKEN=<your_digital_ocean_token>
+
+vagrant up --provider=digital_ocean
+
+2. These secrets also needs to be stored in the Github repository.
+Note that the username should not be the email. 
+SSH_host is only the ip withhout http or port number.
+
+DOCKER_USERNAME username for hub.docker.com
+DOCKER_PASSWORD access token for username for hub.docker.com
+SSH_USER the user as whom we will connect to the server at DigitalOcean, default is root
+SSH_KEY the private SSH key we generated earlier (not the public key, if you followed the instructions it should be located at ~/.ssh/do_ssh_key)
+SSH_HOST the IP address of the server (or DNS name) we created on DigitalOcean, which you noted down earlier.
+
+Needed files for the project can be found under https://github.com/itu-devops/itu-minitwit-ci 
+Mainly ./itu-minitwit-ci/.github/workflows and fils mentiond within it. 
+
 # Week 3 - 14.02.2025
 
 We started by creating issues for the different endpoints.
