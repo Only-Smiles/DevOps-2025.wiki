@@ -1,6 +1,7 @@
 # Week 4
 
-## 
+## Implementing API for MiniTwit
+For this week, we created endpoints in our Ruby application that returns JSON along with correct HTTP status codes. We did this by creating an issue for all endpoints that are being tested in `minitwit_sim_api_test.py`, so we could split up the work. We created a whole new Ruby application, acknowledging that we were going to have duplicated code in our frontend endpoints and our API endpoints, with a plan of refactoring once our API is up. The reason for this priotization was, that we wanted to make sure that our API would be up and running before the simulation start, instead of spending too much time create a good architecture that could delay our API implementation. We succeded in doing this and we managed to get all of our tests to pass.
 
 # Week 3 - 14.02.2025
 
