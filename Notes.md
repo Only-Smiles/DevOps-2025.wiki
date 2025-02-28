@@ -6,6 +6,9 @@ This resulted in a lot of code duplication, where both frontend and backend endp
 
 After refactoring, we now have an API Controller and a Web Controller. Both controllers call functions from our `DBHelper` class to perform operations such as retrieving messages, getting user IDs by username, etc. We also implemented an `AuthHelper`, which is used for all authenticated functions such as login, registration, and more.
 
+## Create automatic releases and add a development branch
+We added a Github action that automatically creates a release whenever a pull request is merged into main. In order to not have too many releases due to a high number of pull requests (~10 per week right now), we add a development branch. All changes are first merged into the development branch (after >1 approval) and once a few features have been accumulated, they are merged into main.
+
 # Week 4
 
 ## Implementing API for MiniTwit
