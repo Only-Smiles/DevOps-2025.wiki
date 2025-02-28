@@ -1,4 +1,4 @@
-# Week 5
+# Week 5 - 28.02.2025
 
 ## Refactoring Our Frontend and API Endpoints into One Application
 Previously, we had separate Ruby applications for our frontend endpoints and API endpoints.  
@@ -9,7 +9,7 @@ After refactoring, we now have an API Controller and a Web Controller. Both cont
 ## Create automatic releases and add a development branch
 We added a Github action that automatically creates a release whenever a pull request is merged into main. In order to not have too many releases due to a high number of pull requests (~10 per week right now), we add a development branch. All changes are first merged into the development branch (after >1 approval) and once a few features have been accumulated, they are merged into main.
 
-# Week 4
+# Week 4 - 21.02.2025
 
 ## Implementing API for MiniTwit
 This week, we focused on creating API endpoints in our Ruby application that return JSON responses along with the correct HTTP status codes.  
