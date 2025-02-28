@@ -9,6 +9,20 @@ After refactoring, we now have an API Controller and a Web Controller. Both cont
 ## Create automatic releases and add a development branch
 We added a Github action that automatically creates a release whenever a pull request is merged into main. In order to not have too many releases due to a high number of pull requests (~10 per week right now), we add a development branch. All changes are first merged into the development branch (after >1 approval) and once a few features have been accumulated, they are merged into main.
 
+## How much do we as a group adhere to the three ways of the DevOps handbook
+
+1. Flow
+We track all of the work that needs to be done in Github issues, so that it is visible to everybody what needs to be done and who is working on what. Furthermore, the development branch for a feature is always linked to its issue. Typically, each person picks up one issue at a time, unless two issues are closely related. The idea of "reducing batch sizes" is naturally implemented by the structure of the course. We develop our product iteratively, without aiming for perfection the first time around. This leads to faster deployment of changes as well as more opportunities for learning. This does not mean that each commit is tested and deployed into production immediately since some of our commits produce non-working results. A person works on an issue from start to finish, thus reducing the handoffs. 
+So far we have not done any analysis into discovering bottlenecks in our process. This will come later on in the course.
+
+2. Feedback
+Feedback on features is currently provided in two ways, (1) automatically by a test script upon every push and (2) manually by at least one reviewer for each pull request.
+Swarming is a tactic that we plan of applying in the future, but does not really apply to what we have done so far.
+Quality is pushed close to the source by having a small self-organising team that does not rely on outsiders. 
+
+3. Continual Learning and Experimentation
+Not sure how relevant this is to us since it is mostly company-related. However, our team works similarly to a "generative organisation" where responsibility is shared and new ideas are welcome.
+
 # Week 4 - 21.02.2025
 
 ## Implementing API for MiniTwit
