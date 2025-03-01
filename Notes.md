@@ -1,5 +1,46 @@
 # Week 5 - 28.02.2025
 
+## Finishing CI/CD setup
+
+We finished working on the CI/CD setup, so that we every time a push is made to `main`, the `continous-deployment.yml` action is run. We had a lot of different issues with implementing this setup, and this section will try to explain what steps we did in order to make it all work. The [PR 71](https://github.com/Only-Smiles/DevOps-2025/pull/71) also has some additional notes that might come in handy.
+
+### Changing from private-owned repo to organisation
+
+We experienced that a huge block'er for integrating CI/CD to our repository was, that our repository was owned by private users. This meant that the owner of the repo was the only person who could change the secret variables that were stored in the repo. We therefore opted for changing our repository to be an organisation, allowing all collaborators to go to the repository settings and change whatever needed to be changed. This removed the burden of relying on one person in order to do something with our project.
+
+### SSH security problems
+
+We had a lot of issues with giving all team members access to our DO droplet, and allowing team members to ssh into the machine. We did follow the steps of adding our personal ssh keys to our DO team project, but somehow developers were still experiencing a Permission denied (publickey) error. Even when we ssh'd into the droplet from the DO platform, and peeked into the `~/.ssh/authorized_keys`, we could see that the SSH keys were correctly copied over, but still we weren't able to SSH. We ended up manually copying the ssh_keys over to our droplet, and since we didn't want to do this every time the droplet was created, we got help from ChatGPT to create a script, which copies the ssh_keys stored in the project repo into the virtual machine, when booting it up. This method is defined in our `Vagrantfile`:
+
+```python
+def fetch_digitalocean_ssh_keys(token)
+  uri = URI("https://api.digitalocean.com/v2/account/keys")
+  request = Net::HTTP::Get.new(uri)
+  request["Authorization"] = "Bearer #{token}"
+  
+  response = Net::HTTP.start(uri.hostname, uri.port, use_ssl: true) do |http|
+    http.request(request)
+  end
+
+  if response.code == "200"
+    keys = JSON.parse(response.body)["ssh_keys"]
+    keys.map { |key| key["public_key"] }
+  else
+    puts "Failed to fetch SSH keys: #{response.body}"
+    exit(1)
+  end
+end
+```
+
+Although this seemed like a weird workaround, this was a huge bottleneck for implementing the CI/CD integration, and this was the solution that worked for us in order to allow developers and the Github Action to be able to SSH into machine and build the Docker images. We also tried to google the issue, and found that there were several people who were experiencing similar issues, and therefore we opt'ed for this solution. 
+
+[Article addressing the problem](https://dev.to/gamebusterz/digitalocean-permission-denied-publickey-168p).
+
+### Environment variables
+
+https://github.com/Only-Smiles/DevOps-2025/wiki/Setting-environment-variables-for-the-project
+
+
 ## Refactoring Our Frontend and API Endpoints into One Application
 Previously, we had separate Ruby applications for our frontend endpoints and API endpoints.  
 This resulted in a lot of code duplication, where both frontend and backend endpoints performed the same operations but returned different responses (JSON for API and redirects for the web frontend). Additionally, SQL queries were directly embedded in all of our endpoints, which we wanted to refactor into a dedicated database (DB) class.
