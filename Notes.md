@@ -36,47 +36,47 @@ I used Apache Benchmark to get statistics on the response time. It is installed 
 I ran an Apache Benchmark with 1000 requests (heh).
 
 ```bash
-$ ab -n 100 -c 1 http://139.59.204.182:4567/public/
-Benchmarking 139.59.204.182 (be patient)
+$ ab -n 1000 -c 1 http://139.59.204.182:4567/public/
+$ Benchmarking 139.59.204.182 (be patient)
 
-...
+  ...
 
-Server Software:        
-Server Hostname:        139.59.204.182
-Server Port:            4567
+  Server Software:        
+  Server Hostname:        139.59.204.182
+  Server Port:            4567
 
-Document Path:          /public/
-Document Length:        73 bytes
+  Document Path:          /public/
+  Document Length:        73 bytes
 
-Concurrency Level:      1
-Time taken for tests:   40.200 seconds
-Complete requests:      1000
-Failed requests:        0
-Non-2xx responses:      1000
-Total transferred:      1094000 bytes
-HTML transferred:       73000 bytes
-Requests per second:    24.88 [#/sec] (mean)
-Time per request:       40.200 [ms] (mean)   
-Time per request:       40.200 [ms] (mean, across all concurrent requests)
-Transfer rate:          26.58 [Kbytes/sec] received
+  Concurrency Level:      1
+  Time taken for tests:   40.200 seconds
+  Complete requests:      1000
+  Failed requests:        0
+  Non-2xx responses:      1000
+  Total transferred:      1094000 bytes
+  HTML transferred:       73000 bytes
+  Requests per second:    24.88 [#/sec] (mean)
+  Time per request:       40.200 [ms] (mean)   
+  Time per request:       40.200 [ms] (mean, across all concurrent requests)
+  Transfer rate:          26.58 [Kbytes/sec] received
 
-Connection Times (ms)
-              min  mean[+/-sd] median   max
-Connect:       15   17   2.6     17      60
-Processing:    19   23   3.6     22      84
-Waiting:       19   22   3.4     22      84
-Total:         35   40   5.2     39     105
+  Connection Times (ms)
+                 min  mean[+/-sd] median   max
+  Connect:       15   17   2.6     17      60
+  Processing:    19   23   3.6     22      84
+  Waiting:       19   22   3.4     22      84
+  Total:         35   40   5.2     39     105
 
-Percentage of the requests served within a certain time (ms)
-  50%     39
-  66%     39
-  75%     40
-  80%     41
-  90%     43
-  95%     46
-  98%     56
-  99%     68
- 100%    105 (longest request)
+  Percentage of the requests served within a certain time (ms)
+    50%     39
+    66%     39
+    75%     40
+    80%     41
+    90%     43
+    95%     46
+    98%     56
+    99%     68
+   100%    105 (longest request)
 ```
 
 From this output we can read off the `Time per request`, which is 40.20 milliseconds.
