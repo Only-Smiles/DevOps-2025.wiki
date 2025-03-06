@@ -1,3 +1,100 @@
+# Week 7 - 07.03.2025
+
+## Preparation notes
+
+The following questions were raised in the preparation material. This section provides a log on how to answer them.
+
+## CPU load during the last hour/the last day.
+
+In order to inspect the CPU load we can use the commands `uptime` or `top` in our droplet. First SSH into the droplet or use the console from DigitalOcean.
+
+```bash
+$ uptime
+$ 20:11:21 up 5 days,  7:58,  1 user,  load average: 0.01, 0.02, 0.00
+```
+
+**Explanation**: The command was run at 20:11:21. The server has been up for 5 days 7 hrs and 58 min. The droplet has 1 user and the load average is for the **last 1, 5 and 15 minutes** before the command uptime was executed.
+
+We can also run `top`, which gives a more detailed overview and is interactive.
+
+```bash
+$ top
+$ top - 20:17:17 up 5 days,  8:04,  1 user,  load average: 0.15, 0.06, 0.01
+  Tasks: 100 total,   1 running,  99 sleeping,   0 stopped,   0 zombie
+  %Cpu(s):  0.3 us,  0.3 sy,  0.0 ni, 99.0 id,  0.3 wa,  0.0 hi,  0.0 si,  0.0 st
+  MiB Mem :   1963.9 total,    197.2 free,    721.9 used,   1044.8 buff/cache
+  MiB Swap:      0.0 total,      0.0 free,      0.0 used.   1045.6 avail Mem 
+```
+
+**Explanation:** First line is the same as in `uptime`. The second line summarizes the states of all system tasks: the total number of processes, followed by how many of them are running, sleeping, stopped, or zombie. The third line tells you about the CPU utilization. These figures are normalized and displayed as percentages (without the % symbol) so that all the values on this line should add up to 100% regardless of the number of CPUs. The fourth and fifth lines tell you about memory and swap usage. 
+
+For an in-depth walkthrough, read [the reference article](https://www.digitalocean.com/community/tutorials/how-to-monitor-cpu-use-on-digitalocean-droplets#checking-cpu-utilization-with-top).
+
+## Average response time of your application's front page.
+
+I used Apache Benchmark to get statistics on the response time. It is installed by default on MacOS. 
+I ran an Apache Benchmark with 1000 requests (heh).
+
+```bash
+$ ab -n 100 -c 1 http://139.59.204.182:4567/public/
+Benchmarking 139.59.204.182 (be patient)
+
+...
+
+Server Software:        
+Server Hostname:        139.59.204.182
+Server Port:            4567
+
+Document Path:          /public/
+Document Length:        73 bytes
+
+Concurrency Level:      1
+Time taken for tests:   40.200 seconds
+Complete requests:      1000
+Failed requests:        0
+Non-2xx responses:      1000
+Total transferred:      1094000 bytes
+HTML transferred:       73000 bytes
+Requests per second:    24.88 [#/sec] (mean)
+Time per request:       40.200 [ms] (mean)   
+Time per request:       40.200 [ms] (mean, across all concurrent requests)
+Transfer rate:          26.58 [Kbytes/sec] received
+
+Connection Times (ms)
+              min  mean[+/-sd] median   max
+Connect:       15   17   2.6     17      60
+Processing:    19   23   3.6     22      84
+Waiting:       19   22   3.4     22      84
+Total:         35   40   5.2     39     105
+
+Percentage of the requests served within a certain time (ms)
+  50%     39
+  66%     39
+  75%     40
+  80%     41
+  90%     43
+  95%     46
+  98%     56
+  99%     68
+ 100%    105 (longest request)
+```
+
+From this output we can read off the `Time per request`, which is 40.20 milliseconds.
+
+## Amount of users registered in your system.
+
+Not sure how to answer this as I'm not sure how to connect to the DB :( Tried to run the following cmd from the host machine, but it lists 0. Where is our DB? 😂
+
+```bash
+$ sqlite3 minitwit.db "SELECT COUNT(*) FROM user;"
+$ 0
+```
+
+## Average amount of followers a user has.
+
+Not sure how to answer this as I'm not sure how to connect to the DB :(
+
+
 # Week 5 - 28.02.2025
 
 ## Finishing CI/CD setup
