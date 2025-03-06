@@ -4,7 +4,7 @@
 
 The following questions were raised in the preparation material. This section provides a log on how to answer them.
 
-## CPU load during the last hour/the last day.
+### CPU load during the last hour/the last day.
 
 In order to inspect the CPU load we can use the commands `uptime` or `top` in our droplet. First SSH into the droplet or use the console from DigitalOcean.
 
@@ -30,7 +30,7 @@ $ top - 20:17:17 up 5 days,  8:04,  1 user,  load average: 0.15, 0.06, 0.01
 
 For an in-depth walkthrough, read [the reference article](https://www.digitalocean.com/community/tutorials/how-to-monitor-cpu-use-on-digitalocean-droplets#checking-cpu-utilization-with-top).
 
-## Average response time of your application's front page.
+### Average response time of your application's front page.
 
 I used Apache Benchmark to get statistics on the response time. It is installed by default on MacOS. 
 I ran an Apache Benchmark with 1000 requests (heh).
@@ -81,7 +81,7 @@ Percentage of the requests served within a certain time (ms)
 
 From this output we can read off the `Time per request`, which is 40.20 milliseconds.
 
-## Amount of users registered in your system.
+### Amount of users registered in your system.
 
 Not sure how to answer this as I'm not sure how to connect to the DB :( Tried to run the following cmd from the host machine, but it lists 0. Where is our DB? 😂
 
@@ -90,7 +90,7 @@ $ sqlite3 minitwit.db "SELECT COUNT(*) FROM user;"
 $ 0
 ```
 
-## Average amount of followers a user has.
+### Average amount of followers a user has.
 
 Not sure how to answer this as I'm not sure how to connect to the DB :(
 
