@@ -1,5 +1,26 @@
 # Week 7 - 07.03.2025
 
+## Discussing branch strategy
+
+We had a discussion about our branch strategy in order to see if we should change it up or not.
+
+- Trunk based development
+   - Always merge development changes into main. Uses a flagging tool setup to show / hide features that you are working on. That allows you to continuously work on features directly in main, while still hiding an unfinished feature from the end-user. Whenever a feature is ready to be showed for the end-user, you can toggle it and test it on a group of users.
+     - Pros: Quick to push a release, as you just have to set a flag tool for that feature to true, in order to show the feature.
+     - Cons: Head overload for us to actually implement it in our project. 
+- GitFlow development
+   - Basically you have four types of branches; main, release-branches, dev, feature-branches. What is in main is what is deployed to the end-user. Release branches handle the features that are ready for a release. Dev is the development branch. This is where developers merge out from in order to work on feature flags. Features are worked on a feature branch. Once a feature is ready it gets merged into dev. When something is ready for a release, dev is merged into the release branch. This allows you to perform user-tests on this release branch, while still developing from Dev. 
+      - Con: takes longer for features to go from development into main. Might be blocked by other releases.
+      - Pros: ensures UI testing of the application.
+- Current setup: Simple GitFlow. GitFlow without a release branch. Hybrid trunk based.
+   - We currently have a mix of these two. We have a main branch and a dev branch. Everything in main is what is deployed and showed to the end-user. We don't use flags to toggle features, but we rely on our dev branch to be in a deployable state at all time. If we experience a bug in our deployed application, bugfixes should go out from main. This allows us to ensure that we fix bugs within 24hrs and deploy it.
+      - Pros: Won't be blocked by other releases. Conflicts are solved from feature and dev branches.
+      - Cons: Feature and dev branches might conflict.
+
+### Conclusion
+
+Each strategy has pros and cons, but due to the overhead in implementing trunk based development, we decided to keep our current setup. 
+
 ## Preparation notes
 
 The following questions were raised in the preparation material. This section provides a log on how to answer them.
