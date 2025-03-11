@@ -2,7 +2,7 @@
 
 ## Migrating DB from mysql to Postgres
 
-> add notes here
+We found a [data loading tool, pgloader,](https://github.com/dimitri/pgloader) that allows for migrating from whatever database to Postgres.
 
 ## Discussing branch strategy
 
