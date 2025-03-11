@@ -2,7 +2,7 @@
 
 ## Migrating DB from mysql to Postgres
 
-We found a [data loading tool, pgloader,](https://github.com/dimitri/pgloader) that allows for migrating from whatever database to Postgres.
+In order to figure out the best way of migrating our DB from mysql to another database, we did some research on the internet. During the research, we found a data loading tool, namely [pgloader](https://pgloader.readthedocs.io/en/latest/), which is an open-source project that allows for migrating from a database to Postgres.
 
 ## Discussing branch strategy
 
