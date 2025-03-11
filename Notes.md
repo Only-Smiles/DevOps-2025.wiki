@@ -1,5 +1,9 @@
 # Week 7 - 07.03.2025
 
+## Migrating DB from mysql to Postgres
+
+> add notes here
+
 ## Discussing branch strategy
 
 We had a discussion about our branch strategy in order to see if we should change it up or not.
