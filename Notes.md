@@ -1,4 +1,83 @@
-# Week 7 - 07.03.2025
+# Week 8 - 21.03.2025
+
+## Prep material
+
+Created this script with help from LLM
+
+```bash
+ test_endpoints.sh                                                              
+ #!/bin/bash
+ 
+ # Define your endpoints
+ ENDPOINTS=(
+     "http://139.59.204.182:4567/public"
+     "http://139.59.204.182:4567/register"
+     "http://139.59.204.182:4567/login"
+     "http://139.59.204.182:4567/Marilu%20Mondloch"
+ )
+ 
+ # Loop through each endpoint and measure response time
+ for endpoint in "${ENDPOINTS[@]}"; do
+     echo "Testing: $endpoint"
+ 
+ 
+     curl -o /dev/null -s -w "
+     DNS lookup: %{time_namelookup}s
+     TCP connect: %{time_connect}s
+     TLS handshake: %{time_appconnect}s
+     Time to first byte (TTFB): %{time_starttransfer}s
+     Total time: %{time_total}s
+ \n" "$endpoint"
+     # curl -o /dev/null -s -w "Total time: %{time_total}s\n" "$endpoint"
+ 
+     echo "----------------------"
+ done
+```
+
+output:
+
+```
+Testing: http://139.59.204.182:4567/public
+
+    DNS lookup: 0.000975s
+    TCP connect: 0.043837s
+    TLS handshake: 0.000000s
+    Time to first byte (TTFB): 2.037110s
+    Total time: 2.046651s
+
+----------------------
+Testing: http://139.59.204.182:4567/register
+
+    DNS lookup: 0.001239s
+    TCP connect: 0.036644s
+    TLS handshake: 0.000000s
+    Time to first byte (TTFB): 0.095604s
+    Total time: 0.095791s
+
+----------------------
+Testing: http://139.59.204.182:4567/login
+
+    DNS lookup: 0.000766s
+    TCP connect: 0.023801s
+    TLS handshake: 0.000000s
+    Time to first byte (TTFB): 0.049605s
+    Total time: 0.054326s
+
+----------------------
+Testing: http://139.59.204.182:4567/Marilu%20Mondloch
+
+    DNS lookup: 0.000721s
+    TCP connect: 0.023651s
+    TLS handshake: 0.000000s
+    Time to first byte (TTFB): 0.153706s
+    Total time: 0.175663s
+
+----------------------
+```
+
+# Week 7 - ???
+
+# Week 6 - 07.03.2025
 
 ## Migrating DB from mysql to Postgres
 
