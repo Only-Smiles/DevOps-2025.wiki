@@ -8,6 +8,8 @@ Digital Ocean supports creation of snapshot droplets and sharing them across tea
 
 [How to Create Snapshots of Droplets](https://docs.digitalocean.com/products/snapshots/how-to/snapshot-droplets/)
 
+The only thing we loose is of course some data, but also the IP-address is not copied over, but is reassigned to another random IP. This will hopefully be resolved when implementing HTTPS.
+
 # Week 8 - 21.03.2025
 
 ## Prep material
