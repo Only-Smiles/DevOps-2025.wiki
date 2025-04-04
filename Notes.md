@@ -1,3 +1,13 @@
+# Week 10 - 04.04.2025
+
+## Switching DO account
+
+Digital Ocean supports creation of snapshot droplets and sharing them across teams. That is basically what we found out that we could do.
+
+[How to Transfer a Droplet Snapshot to a Different Team](https://docs.digitalocean.com/products/snapshots/how-to/transfer/)
+
+[How to Create Snapshots of Droplets](https://docs.digitalocean.com/products/snapshots/how-to/snapshot-droplets/)
+
 # Week 8 - 21.03.2025
 
 ## Prep material
