@@ -1,3 +1,16 @@
+# Week 11 - 11.04.2025
+
+## Logging
+
+_One month later_ ...
+
+I looked at these articles:
+
+[Fluentd vs Logstash: A Comparison of Log Collectors](https://logz.io/blog/fluentd-logstash/)
+[Filebeat vs. Logstash: The Evolution of a Log Shipper](https://logz.io/blog/filebeat-vs-logstash/)
+
+Decision: Opting for EFK stack instead of ELK
+
 # Week 10 - 04.04.2025
 
 ## Switching DO account
