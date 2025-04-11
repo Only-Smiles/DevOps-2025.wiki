@@ -1,5 +1,64 @@
 # Week 11 - 11.04.2025
 
+## Security
+
+### A. Risk identification
+
+#### Identify assets (e.g. web application)
+
+- The codebase
+- The database
+- Maybe Grafana and Prometheus
+- User data (Password, email and username)
+
+#### Identify threat sources (e.g. SQL injection)
+
+- SQL Injection
+- Exposing ports
+- Unsafe passwords/usernames for DB, Grafana or Prometheus
+- Exposing secrets on Github, such as uploading a `.env` file
+- No MFA or 2FA implemented in the system
+- Exposing API authorisation hash (anyone can post messages under any username with a command)
+- Using old, unsecure libraries
+
+#### Construct risk scenarios (e.g. Attacker performs SQL injection on web application to download sensitive user data)
+
+1a. Attacker performs SQL injection on web application to download user data
+1b. Attacker performs SQL injection on web application to delete user data
+2. An attacker gets access to our environmental secrets and uses them to get access to our VM, DB, dashboards or Discord
+3. An attacker can exploit a vulnerability in a library that we use to do malicious things to our application
+4. An attacker can leak passwords leading to unrecoverable business reputation
+5. An attacker could encrypt our DB leaving us unable to retrieve the DB
+6. An attacker is able to guess or brute-force weak passwords, they could gain unauthorised access to users’ accounts.
+
+### B. Risk Analysis
+
+#### Determine likelihood and impact
+
+We're using the following levels of impact / probability
+
+> Impact: Insignificant, Negligible, Marginal, Critical, Catastrophic
+> Probability: Certain, Likely, Possible, Unlikely, Rare
+
+#### Use a Risk Matrix to prioritise risk of scenarios
+
+| Scenario      | Impact | Probability | Comment |
+| ----------- | ----------- | ----------- | ----------- |
+| 1a | Critical | Unlikely | We are using a gem called sequel, which uses prepared statements, which helps mitigate SQL injection |
+| 1b | Catastrophic | Unlikely | Same as above. Catastrophic, because if we lost all our data, we are done for production |
+| 2 | Catastrophic | Rare | Even though we are humans, and humans make mistakes, we have added .env* to our .gitignore, so it would take a developer to force add it, for it to be exposed on Github |
+| 3 | Depends, but from Negligible to Catastrophic | Certain | It really depends on what vulnerability is leaked |
+| 4 | Critical | Unlikely | How would they get our DB? Same as 1a, 1b and 2, we think we're safe... right? |
+| 5 | Catastrophic | Unlikely | For same reason as above. However, we had this happen to us, because we used the standard password for our DB in the beginning |
+| 6 | Negligible | Likely | They would be able to make weird tweets and impersonate a user. It's something we can't prevent, unless we force people to use MFA or if we had some kind of timeout when attempting to log in with the wrong password 3 times |
+
+Chris and Rakul also did a graph where we mapped the scenarios. Rakul has a picture of it.
+
+#### Discuss what are you going to do about each of the scenarios
+
+- We'll enable Dependabot to detect vulnerable libraries, maybe have it update them automatically ?
+- Consider enabling other tools from Github's Code Security
+
 ## Logging
 
 _One month later_ ...
