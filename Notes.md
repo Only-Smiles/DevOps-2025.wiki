@@ -56,8 +56,15 @@ Chris and Rakul also did a graph where we mapped the scenarios. Rakul has a pict
 
 #### Discuss what are you going to do about each of the scenarios
 
-- We'll enable Dependabot to detect vulnerable libraries, maybe have it update them automatically ?
-- Consider enabling other tools from Github's Code Security
+Only vulnerability 3 and 6 are applicable we think
+
+**Vulnerability 3:**
+- I've enabled [Dependabot](https://docs.github.com/en/code-security/supply-chain-security/understanding-your-software-supply-chain/about-supply-chain-security#what-is-dependabot) to keep dependencies secure and up-to-date
+- I've enabled [CodeQL analysis / Code Scanning](https://docs.github.com/en/code-security/code-scanning/introduction-to-code-scanning/about-code-scanning) to find security vulnerabilities and errors in our repo
+- I've enabled Secret Protection and Push protection which blocks commits that contain [supported secrets](https://docs.github.com/code-security/secret-scanning/secret-scanning-patterns#supported-secrets)
+
+**Vulnerability 6:**
+- Would require us to setup 2FA or a timeout after 3 faulty tries. Isn't really worth it for the scope of this project? 
 
 ## Logging
 
